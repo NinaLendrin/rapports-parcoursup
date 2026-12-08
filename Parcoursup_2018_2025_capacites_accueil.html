@@ -6428,6 +6428,22 @@ graphiques.</p>
 <p class="compteur-formations" data-perimetre="ecarts" hidden></p>
 <p id="note-ecarts-manquantes" hidden><button type="button" id="ouvrir-ecarts-manquantes" class="capacites-detail-bouton">Capacités d’accueil non renseignées</button><span></span></p>
 <div class="tableau-candidatures-conteneur" id="tableau-ecarts-capacites"></div>
+<details class="titre_depliable">
+<summary>Places restantes</summary>
+<div class="contenu_depliable">
+<p>Somme des écarts positifs par filière de formation très agrégée.</p>
+<p class="rappel-formations" hidden></p>
+<div class="tableau-candidatures-conteneur" id="tableau-places-restantes"></div>
+</div>
+</details>
+<details class="titre_depliable">
+<summary>Dépassements</summary>
+<div class="contenu_depliable">
+<p>Somme des écarts négatifs par filière de formation très agrégée.</p>
+<p class="rappel-formations" hidden></p>
+<div class="tableau-candidatures-conteneur" id="tableau-depassements"></div>
+</div>
+</details>
 </div>
 </details>
 <style>
@@ -6984,7 +7000,7 @@ graphiques.</p>
           r.annee===annee && (!filiere || r.filiere===filiere));
         ouvrirPopup(lignes, [filiere || 'Toutes filières', secteurFormation.value || 'Tous les secteurs', annee].join(' — '), false);
     });
-    tableauEcarts.addEventListener('click', event => {
+    tableauEcarts.closest('.contenu_depliable').addEventListener('click', event => {
       const bouton = event.target.closest('[data-signe], [data-recap]');
       if (!bouton) return;
       const annee = Number(bouton.dataset.annee);
@@ -6993,9 +7009,11 @@ graphiques.</p>
         return;
       }
       const negatif = bouton.dataset.signe==='negatif';
+      const filiere = bouton.dataset.filiere;
       const lignes = capacitesDetail.filter(r => r.annee===annee && dansSelection(r) &&
+        (!filiere || r.filiere===filiere) &&
         ecartPlaces(r)!==null && (negatif ? ecartPlaces(r)<0 : ecartPlaces(r)>0));
-      ouvrirPopup(lignes, (negatif?'Dépassements de capacité':'Places restantes')+' — '+annee, false, true);
+      ouvrirPopup(lignes, [negatif?'Dépassements de capacité':'Places restantes', filiere, annee].filter(Boolean).join(' — '), false, true);
     });
     return true;
   }
@@ -7162,6 +7180,37 @@ graphiques.</p>
     ? r.capacite-r.acceptations : null;
   const sommeEcarts = (lignes, valeur) => lignes.some(r => Number.isFinite(valeur(r)))
     ? lignes.reduce((total,r) => total+(Number.isFinite(valeur(r)) ? valeur(r) : 0),0) : null;
+
+  function afficherEcartsParFiliere(lignes, negatif) {
+    const sessions = annees.filter(a => a>=2019);
+    const source = lignes.filter(r => sessions.includes(r.annee));
+    const filieres = uniques(source,'filiere');
+    const groupes = new Map();
+    function ajouter(f,a,e) {
+      const cle = JSON.stringify([f,a]);
+      if (!groupes.has(cle)) groupes.set(cle,0);
+      if (negatif ? e<0 : e>0) groupes.set(cle,groupes.get(cle)+e);
+    }
+    source.forEach(r => {
+      const e = ecartPlaces(r);
+      if (e===null) return;
+      ajouter(r.filiere,r.annee,e);
+      ajouter('',r.annee,e);
+    });
+    const cellule = (f,a) => {
+      const total = groupes.get(JSON.stringify([f,a]));
+      return total && popupDisponible
+        ? '<button type="button" class="capacites-detail-bouton" aria-haspopup="dialog" data-annee="'+a+
+          '" data-filiere="'+esc(f)+'" data-signe="'+(negatif?'negatif':'positif')+'">'+fmt(total)+'</button>'
+        : fmt(total);
+    };
+    const ligne = (f,total=false) => '<tr'+(total?' class="ligne-total-capacites"':'')+'><th scope="row">'+
+      esc(total?'Total toutes filières':f)+'</th>'+sessions.map(a=>'<td>'+cellule(f,a)+'</td>').join('')+'</tr>';
+    const cible = document.getElementById(negatif?'tableau-depassements':'tableau-places-restantes');
+    cible.innerHTML = '<table class="tableau-candidatures-js"><thead><tr><th scope="col">Filière de formation très agrégée</th>'+
+      sessions.map(a=>'<th scope="col">'+a+'</th>').join('')+'</tr></thead><tbody>'+
+      filieres.map(f=>ligne(f)).join('')+ligne('',true)+'</tbody></table>';
+  }
 
   function afficherEcarts(lignes) {
     const titres = ['Année','Capacité d’accueil','Admissions acceptées',
@@ -7369,7 +7418,10 @@ graphiques.</p>
       if(cible)cible.innerHTML=uniques(graphs,'filiere').map(f=>svgIndiceCapacites(f,graphs,base,voiesVisibles)).join('')||'<p>Aucune donnée pour cette sélection.</p>';
     });
     lignesManquantes = capacitesManquantes.filter(dansSelection);
-    afficherEcarts(capacitesDetail.filter(dansSelection).concat(lignesManquantes));
+    const lignesEcarts = capacitesDetail.filter(dansSelection).concat(lignesManquantes);
+    afficherEcarts(lignesEcarts);
+    afficherEcartsParFiliere(lignesEcarts,false);
+    afficherEcartsParFiliere(lignesEcarts,true);
     const manquants = lignesManquantes.length;
     const noteManquantes = document.getElementById('capacites-manquantes-note');
     if (noteManquantes) {
