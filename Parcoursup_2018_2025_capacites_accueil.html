@@ -6381,15 +6381,28 @@ graphiques.</p>
 <details class="titre_depliable">
 <summary>Taux d’accroissement des capacités d’accueil</summary>
 <div class="contenu_depliable">
+<details class="titre_depliable">
+<summary>Définitions : taux d’accroissement et contributions au taux d’accroissement global</summary>
+<div class="contenu_depliable">
 <div class="encadre-indice-capacites"><strong>Calcul du taux d’accroissement.</strong> Les capacités de 2025 sont comparées à celles de 2020 ou de 2022.
 <div class="formule-indice-capacites">Taux (%) = [(Capacités 2025 − Capacités de référence) / Capacités de référence] × 100</div>
 <div class="formule-indice-capacites">Contribution (points) = [(Capacités 2025 − Capacités de référence) / Capacités totales de référence du périmètre sélectionné] × 100</div><p>Le dénominateur des contributions est commun aux trois graphiques. Les contributions des catégories disjointes s’additionnent au taux global lorsque les capacités sont disponibles. Les écarts absolus (places) figurent entre parenthèses. Une catégorie absente d’une année couverte est traitée comme nulle pour la contribution uniquement ; une capacité non renseignée reste indisponible.</p><p>Un taux positif indique une hausse, un taux négatif une baisse. Un tiret indique une valeur indisponible (année absente, capacité manquante ou référence nulle pour le taux). Les capacités renseignées sont additionnées ; les totaux peuvent être partiels. Les changements de périmètre, notamment du secteur privé avant 2022, limitent la comparabilité. La modalité « Supposée en présentiel » est déduite des libellés.</p></div>
+</div>
+</details>
 <p class="rappel-formations" hidden></p>
 <p class="compteur-formations" data-perimetre="growth" hidden></p>
 <p><label for="accroissement-base">Année de référence des trois graphiques : </label><select id="accroissement-base"><option value="2020">2020–2025</option><option value="2022">2022–2025</option></select>   <label for="accroissement-indicateur">Indicateur représenté : </label><select id="accroissement-indicateur"><option value="taux">Taux d’accroissement (%)</option><option value="contribution">Contribution à l’accroissement global (pts)</option></select></p>
-<div id="accroissement-grille"><div id="accroissement-table" class="tableau-candidatures-conteneur"></div><div id="accroissement-global"></div>
-<details class="titre_depliable" id="accroissement-detail"><summary>Détail par secteur et par modalité d’enseignement</summary><div class="contenu_depliable"><div id="accroissement-detail-grille"><div id="accroissement-secteur"></div><div id="accroissement-modalite"></div></div></div></details></div>
 <p class="note-lecture-capacites">Les valeurs non calculables et les contributions nulles ne sont pas représentées graphiquement afin de faciliter la lecture.</p>
+<details class="titre_depliable" id="accroissement-tableau-graphiques">
+<summary>Taux d’accroissement : tableau et graphiques</summary>
+<div class="contenu_depliable">
+<div id="accroissement-grille"><div id="accroissement-table" class="tableau-candidatures-conteneur"></div><div id="accroissement-global"></div></div>
+</div>
+</details>
+<details class="titre_depliable" id="accroissement-detail">
+<summary>Graphiques par secteur et par modalité d’enseignement</summary>
+<div class="contenu_depliable"><div id="accroissement-detail-grille"><div id="accroissement-secteur"></div><div id="accroissement-modalite"></div></div></div>
+</details>
 <details class="titre_depliable"><summary>Recomposition des capacités d’accueil selon la modalité d’enseignement</summary><div class="contenu_depliable">
 <div class="encadre-indice-capacites"><strong>Calcul du taux de compensation.</strong> Lorsque les capacités supposées en présentiel diminuent et celles en distanciel augmentent, le taux de compensation est égal à l’augmentation du distanciel divisée par la valeur absolue de la diminution du présentiel, multipliée par 100. Au-delà de 100 %, la compensation est supérieure à la baisse. Dans les autres situations, le taux est non applicable (—). Il s’agit d’une compensation arithmétique, et non de la preuve d’une politique intentionnelle de remplacement du présentiel par le distanciel. Les changements de périmètre limitent la comparabilité. Une catégorie absente d’une année couverte est comptée comme nulle ; les capacités non renseignées ne sont pas assimilées à zéro. Les sommes de capacités renseignées peuvent être partielles.</div>
 <p class="rappel-formations" hidden></p>
@@ -6398,7 +6411,7 @@ graphiques.</p>
 <style>
 #accroissement-grille {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;}
 #accroissement-grille > div {min-width:0;}
-#accroissement-detail {grid-column:1 / -1;min-width:0;}
+#accroissement-detail, #accroissement-tableau-graphiques {min-width:0;}
 #accroissement-detail-grille {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;align-items:stretch;}
 #accroissement-detail-grille > div {min-width:0;}
 @media(max-width:900px){#accroissement-detail-grille {grid-template-columns:1fr;}}
@@ -6409,13 +6422,13 @@ graphiques.</p>
 #recomposition-synthese > div {background:white;border:1px solid #d6dde7;padding:12px;text-align:center;display:flex;flex-direction:column;}
 #recomposition-synthese strong {display:block;font-size:23px;margin-top:auto;padding-top:6px;}
 #accroissement-table {overflow-x:auto;}
-#accroissement-grille .graph-candidatures {box-sizing:border-box;height:100%;display:flex;flex-direction:column;}
-#accroissement-grille .accroissement-scroll {overflow:visible;min-width:0;flex:1;}
+#accroissement-grille .graph-candidatures, #accroissement-detail-grille .graph-candidatures {box-sizing:border-box;height:100%;display:flex;flex-direction:column;}
+#accroissement-grille .accroissement-scroll, #accroissement-detail-grille .accroissement-scroll {overflow:visible;min-width:0;flex:1;}
 #accroissement-global .accroissement-scroll {display:flex;flex-direction:column;justify-content:center;}
 #accroissement-global .accroissement-scroll svg {flex:0 0 auto;}
-#accroissement-grille svg {width:100%;min-width:0;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;display:block;overflow:visible;}
+#accroissement-grille svg, #accroissement-detail-grille svg {width:100%;min-width:0;max-width:100%;height:auto;max-height:none;aspect-ratio:auto;display:block;overflow:visible;}
 #accroissement-table table {height:100%;}
-#accroissement-grille .legende-indice-capacites {margin-top:auto;padding-top:16px;font-size:13px;}
+#accroissement-grille .legende-indice-capacites, #accroissement-detail-grille .legende-indice-capacites {margin-top:auto;padding-top:16px;font-size:13px;}
 @media(max-width:900px){#accroissement-table table {height:auto;}}
 #accroissement-base, #accroissement-indicateur {font-size:14px;padding:5px;}
 @media(max-width:900px){#accroissement-grille {grid-template-columns:1fr;}}
@@ -7464,7 +7477,7 @@ graphiques.</p>
 (function(){
   const style=document.createElement('style'); style.textContent='.export-actions{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin:5px 0;font-size:12px;flex:none}.export-actions button{background:#fff;border:1px solid #a6bad1;border-radius:4px;padding:4px 8px;color:#245578;cursor:pointer;font:inherit}.export-actions button:hover{background:#eaf0f6}';document.head.append(style);
   function button(label,fn){const b=document.createElement('button');b.type='button';b.textContent=label;b.addEventListener('click',async()=>{try{await fn();b.textContent='✓ '+label;}catch(e){b.textContent='Échec — '+label;console.error(e);}setTimeout(()=>b.textContent=label,2200);});return b;}
-  function context(el){const d=el.closest('dialog'), section=el.closest('details');const title=d?.querySelector('h3,#capacites-manquantes-titre')?.textContent||section?.querySelector('summary')?.textContent||el.querySelector('caption')?.textContent||'';const filters=d?.querySelector('.distance-contexte,#capacites-popup-rappel')?.textContent||section?.querySelector('.rappel-formations')?.textContent||'';return [title,filters,d?.querySelector('.popup-local')?.textContent].filter(Boolean).join(' — ');}
+  function context(el){const d=el.closest('dialog'), section=el.closest('details');const title=d?.querySelector('h3,#capacites-manquantes-titre')?.textContent||section?.querySelector('summary')?.textContent||el.querySelector('caption')?.textContent||'';const filters=d?.querySelector('.distance-contexte,#capacites-popup-rappel')?.textContent||section?.querySelector('.rappel-formations')?.textContent||section?.parentElement?.closest('details')?.querySelector('.rappel-formations')?.textContent||'';return [title,filters,d?.querySelector('.popup-local')?.textContent].filter(Boolean).join(' — ');}
   // Export raster : les dimensions et styles sont lus dans le tableau affiché.
   async function tablePNG(t){
     t.classList.add('popup-export-static');
